@@ -61,6 +61,13 @@ export function ProjectForm({ project }: { project?: Project }) {
     });
   }
 
+  function setCaption(index: number, caption: string) {
+    setValues((v) => ({
+      ...v,
+      media: v.media.map((m, i) => (i === index ? { ...m, caption } : m)),
+    }));
+  }
+
   function removeMedia(index: number) {
     setValues((v) => ({ ...v, media: v.media.filter((_, i) => i !== index) }));
   }
@@ -161,8 +168,9 @@ export function ProjectForm({ project }: { project?: Project }) {
             {values.media.map((media, i) => (
               <li
                 key={media.key}
-                className="flex items-center gap-3 border border-border p-2 text-sm"
+                className="flex flex-col gap-2 border border-border p-2 text-sm"
               >
+                <div className="flex items-center gap-3">
                 {media.type === "image" ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={media.url} alt="" className="h-12 w-12 object-cover" />
@@ -183,6 +191,14 @@ export function ProjectForm({ project }: { project?: Project }) {
                 >
                   Supprimer
                 </button>
+                </div>
+                <textarea
+                  className="border border-border px-2 py-1 text-xs"
+                  rows={2}
+                  placeholder="Légende (optionnelle, affichée sur la page /ads)"
+                  value={media.caption ?? ""}
+                  onChange={(e) => setCaption(i, e.target.value)}
+                />
               </li>
             ))}
           </ul>

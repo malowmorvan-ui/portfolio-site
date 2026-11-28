@@ -11,6 +11,8 @@ export interface ProjectMedia {
   /** Optional poster image key for videos */
   posterKey?: string;
   posterUrl?: string;
+  /** Optional caption shown under the media on the /ads page */
+  caption?: string;
 }
 
 export interface Project {
