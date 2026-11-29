@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# scripts locaux /ads (non versionnés)
+/scripts/remplir-ads.mjs
+/scripts/ads-vignettes/
+/_sauvegardes/
