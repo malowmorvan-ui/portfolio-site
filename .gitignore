@@ -44,4 +44,5 @@ next-env.d.ts
 # scripts locaux /ads (non versionnés)
 /scripts/remplir-ads.mjs
 /scripts/ads-vignettes/
+/scripts/swissroc-medias.mjs
 /_sauvegardes/

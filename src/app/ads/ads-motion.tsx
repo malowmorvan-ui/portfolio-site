@@ -148,11 +148,13 @@ export function AdVideo({
   label,
   className = "",
   wide = false,
+  poster,
 }: {
   src: string;
   label: string;
   className?: string;
   wide?: boolean;
+  poster?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.45 }, false);
@@ -202,6 +204,7 @@ export function AdVideo({
       <video
         ref={videoRef}
         src={src}
+        poster={poster}
         muted
         loop
         playsInline
